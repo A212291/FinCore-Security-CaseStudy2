@@ -1,0 +1,16 @@
+{
+  "name": "fincore-flaw5-jwt-cors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FinCore Flaw 5: broken JWT verification and permissive CORS (vulnerable vs secure)",
+  "scripts": {
+    "vulnerable": "node vulnerable/server.js",
+    "secure": "node secure/server.js",
+    "attacker": "node attacker/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

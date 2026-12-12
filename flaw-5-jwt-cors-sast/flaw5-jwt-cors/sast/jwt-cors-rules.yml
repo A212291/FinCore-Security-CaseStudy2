@@ -1,0 +1,13 @@
+rules:
+  - id: jwt-alg-none-accepted
+    languages: [javascript]
+    severity: ERROR
+    message: Token header chooses "none", so the signature is skipped (CWE-347).
+    pattern: $X.alg === 'none'
+  - id: cors-reflects-request-origin
+    languages: [javascript]
+    severity: ERROR
+    message: Request Origin is reflected without an allow-list (CWE-942).
+    pattern-either:
+      - pattern: $RES.set('Access-Control-Allow-Origin', $REQ.headers.origin)
+      - pattern: $RES.set('Access-Control-Allow-Origin', $REQ.headers.origin || $Y)

